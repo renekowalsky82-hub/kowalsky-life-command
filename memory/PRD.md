@@ -54,6 +54,14 @@ Build a personal web application called "Life Command Center" - a simple persona
 - [x] New "Not Now" page: Store intentionally paused projects/ideas
 - [x] Not Now: Simple name + note fields with CRUD
 
+### CEO Focus Layer (Jan 2026)
+- [x] Focus Allocation: focus_level field on Projects and Life Areas (high focus, maintain, low focus, not now)
+- [x] Dashboard: "This Week's Focus" section with 4 columns showing item counts
+- [x] Dashboard: "Quick Answers" section (What deserves attention? What needs maintaining? What is not a priority?)
+- [x] Visual hierarchy: High Focus=dark/strongest, Maintain=blue/neutral, Low Focus=gray/subdued, Not Now=dashed/separated
+- [x] Projects: Focus level selector in forms, focus header on cards
+- [x] Life Areas: Focus level selector in forms, focus header on cards
+
 ## P0/P1/P2 Features Remaining
 - P2: Keyboard shortcuts for quick actions
 - P2: Search across all data
