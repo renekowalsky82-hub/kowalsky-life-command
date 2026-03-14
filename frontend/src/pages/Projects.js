@@ -1,18 +1,20 @@
 import { useState } from 'react';
 import { useData } from '../context/DataContext';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Pencil, Trash2, Folder } from 'lucide-react';
+import { Plus, Pencil, Trash2, Folder, TrendingUp, Clock, Pause, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { format, formatDistanceToNow } from 'date-fns';
 
 const categories = ['business', 'personal', 'home', 'health'];
 const energyLevels = ['low', 'medium', 'high'];
 const statuses = ['active', 'paused', 'completed'];
+const progressStatuses = ['on track', 'slow', 'blocked'];
 
 const categoryColors = {
   business: 'bg-blue-50 text-blue-700 border-blue-200',
@@ -27,11 +29,26 @@ const statusColors = {
   completed: 'bg-zinc-100 text-zinc-600 border-zinc-200',
 };
 
-const energyColors = {
-  low: 'bg-green-50 text-green-700',
-  medium: 'bg-yellow-50 text-yellow-700',
-  high: 'bg-red-50 text-red-700',
+const progressConfig = {
+  'on track': { icon: TrendingUp, color: 'text-emerald-600', bg: 'bg-emerald-100', borderColor: 'border-emerald-300' },
+  'slow': { icon: Clock, color: 'text-amber-600', bg: 'bg-amber-100', borderColor: 'border-amber-300' },
+  'blocked': { icon: Pause, color: 'text-red-600', bg: 'bg-red-100', borderColor: 'border-red-300' },
 };
+
+function ImportanceIndicator({ importance }) {
+  return (
+    <div className="flex items-center gap-1">
+      {[1, 2, 3, 4, 5].map((level) => (
+        <div
+          key={level}
+          className={`w-2 h-2 rounded-full transition-colors ${
+            level <= importance ? 'bg-zinc-800' : 'bg-zinc-200'
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
 function ProjectForm({ project, onSave, onCancel }) {
   const [formData, setFormData] = useState(project || {
@@ -40,6 +57,7 @@ function ProjectForm({ project, onSave, onCancel }) {
     importance: 3,
     energy_required: 'medium',
     status: 'active',
+    progress_status: 'on track',
     next_step: '',
   });
 
@@ -126,6 +144,20 @@ function ProjectForm({ project, onSave, onCancel }) {
       </div>
 
       <div>
+        <Label htmlFor="progress_status">Progress Status</Label>
+        <Select value={formData.progress_status || 'on track'} onValueChange={(v) => setFormData({ ...formData, progress_status: v })}>
+          <SelectTrigger data-testid="project-progress-select">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {progressStatuses.map((ps) => (
+              <SelectItem key={ps} value={ps}>{ps}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div>
         <Label htmlFor="next_step">Next Step</Label>
         <Input
           id="next_step"
@@ -150,6 +182,7 @@ export default function Projects() {
   const { projects, addProject, updateProject, deleteProject, isLoaded } = useData();
   const [editingProject, setEditingProject] = useState(null);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [filterStatus, setFilterStatus] = useState('all');
 
   if (!isLoaded) {
     return <div className="animate-pulse text-zinc-400">Loading...</div>;
@@ -172,8 +205,22 @@ export default function Projects() {
     toast.success('Project deleted');
   };
 
+  // Sort by importance (highest first), then filter
+  const filteredProjects = [...projects]
+    .sort((a, b) => b.importance - a.importance)
+    .filter(p => filterStatus === 'all' || p.status === filterStatus);
+
+  const formatLastUpdated = (dateString) => {
+    if (!dateString) return 'Never';
+    try {
+      return formatDistanceToNow(new Date(dateString), { addSuffix: true });
+    } catch {
+      return 'Unknown';
+    }
+  };
+
   return (
-    <div className="space-y-6" data-testid="projects-page">
+    <div className="space-y-8" data-testid="projects-page">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-zinc-900">Projects</h1>
@@ -186,7 +233,7 @@ export default function Projects() {
               Add Project
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle>Add New Project</DialogTitle>
             </DialogHeader>
@@ -195,86 +242,139 @@ export default function Projects() {
         </Dialog>
       </div>
 
+      {/* Filter */}
+      <div className="flex items-center gap-2">
+        <span className="text-sm text-zinc-500">Filter:</span>
+        <Select value={filterStatus} onValueChange={setFilterStatus}>
+          <SelectTrigger className="w-36" data-testid="projects-filter-select">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Projects</SelectItem>
+            {statuses.map((status) => (
+              <SelectItem key={status} value={status}>{status}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <span className="text-xs text-zinc-400 ml-2">
+          Showing {filteredProjects.length} project{filteredProjects.length !== 1 ? 's' : ''}
+        </span>
+      </div>
+
       <AnimatePresence mode="popLayout">
-        <div className="grid gap-4">
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              layout
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-            >
-              {editingProject?.id === project.id ? (
-                <Card className="border border-zinc-200">
-                  <CardContent className="pt-6">
-                    <ProjectForm
-                      project={editingProject}
-                      onSave={handleUpdate}
-                      onCancel={() => setEditingProject(null)}
-                    />
-                  </CardContent>
-                </Card>
-              ) : (
-                <Card className="border border-zinc-200/60 shadow-sm hover:shadow-md transition-shadow" data-testid={`project-card-${project.id}`}>
-                  <CardContent className="p-4 md:p-6">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <div className="flex items-start gap-3 flex-1">
-                        <div className="p-2 bg-zinc-100 rounded-lg">
-                          <Folder className="w-5 h-5 text-zinc-600" strokeWidth={1.5} />
+        <div className="grid gap-5 md:grid-cols-2">
+          {filteredProjects.map((project) => {
+            const progress = progressConfig[project.progress_status] || progressConfig['on track'];
+            const ProgressIcon = progress.icon;
+
+            return (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+              >
+                {editingProject?.id === project.id ? (
+                  <Card className="border border-zinc-300">
+                    <CardContent className="pt-6">
+                      <ProjectForm
+                        project={editingProject}
+                        onSave={handleUpdate}
+                        onCancel={() => setEditingProject(null)}
+                      />
+                    </CardContent>
+                  </Card>
+                ) : (
+                  <Card 
+                    className={`border-2 shadow-sm hover:shadow-md transition-all ${progress.borderColor}`}
+                    data-testid={`project-card-${project.id}`}
+                  >
+                    <CardContent className="p-5">
+                      {/* Header */}
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className={`p-2.5 rounded-xl ${progress.bg}`}>
+                            <ProgressIcon className={`w-5 h-5 ${progress.color}`} strokeWidth={2} />
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-zinc-900 text-lg">{project.project_name}</h3>
+                            <div className="flex items-center gap-2 mt-1">
+                              <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded border ${categoryColors[project.category]}`}>
+                                {project.category}
+                              </span>
+                              <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded border ${statusColors[project.status]}`}>
+                                {project.status}
+                              </span>
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-medium text-zinc-900">{project.project_name}</h3>
-                            <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded border ${categoryColors[project.category]}`}>
-                              {project.category}
-                            </span>
-                            <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded border ${statusColors[project.status]}`}>
-                              {project.status}
-                            </span>
-                          </div>
-                          <p className="text-sm text-zinc-500 mt-1">{project.next_step || 'No next step defined'}</p>
-                          <div className="flex items-center gap-4 mt-2 text-xs text-zinc-400">
-                            <span>Importance: {project.importance}/5</span>
-                            <span className={`px-1.5 py-0.5 rounded ${energyColors[project.energy_required]}`}>
-                              {project.energy_required} energy
-                            </span>
-                          </div>
+                        <div className="flex gap-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setEditingProject(project)}
+                            className="h-8 w-8 p-0"
+                            data-testid={`edit-project-${project.id}`}
+                          >
+                            <Pencil className="w-4 h-4" strokeWidth={1.5} />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleDelete(project.id)}
+                            className="h-8 w-8 p-0 text-red-500 hover:text-red-600 hover:bg-red-50"
+                            data-testid={`delete-project-${project.id}`}
+                          >
+                            <Trash2 className="w-4 h-4" strokeWidth={1.5} />
+                          </Button>
                         </div>
                       </div>
-                      <div className="flex gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setEditingProject(project)}
-                          data-testid={`edit-project-${project.id}`}
-                        >
-                          <Pencil className="w-4 h-4" strokeWidth={1.5} />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleDelete(project.id)}
-                          className="text-red-500 hover:text-red-600 hover:bg-red-50"
-                          data-testid={`delete-project-${project.id}`}
-                        >
-                          <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                        </Button>
+
+                      {/* Stats Row */}
+                      <div className="flex items-center gap-4 mb-4 text-sm">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-zinc-500">Importance:</span>
+                          <ImportanceIndicator importance={project.importance} />
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-zinc-500">Energy:</span>
+                          <span className="font-medium text-zinc-700">{project.energy_required}</span>
+                        </div>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-            </motion.div>
-          ))}
+
+                      {/* Next Step */}
+                      {project.next_step && (
+                        <div className="bg-zinc-50 rounded-lg p-3 mb-3">
+                          <div className="flex items-center gap-2 text-sm">
+                            <ChevronRight className="w-4 h-4 text-zinc-400" />
+                            <span className="text-zinc-700">{project.next_step}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Last Updated */}
+                      <div className="text-xs text-zinc-400 font-mono">
+                        Updated {formatLastUpdated(project.last_updated)}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </AnimatePresence>
 
-      {projects.length === 0 && (
+      {filteredProjects.length === 0 && (
         <Card className="border border-dashed border-zinc-300">
           <CardContent className="py-12 text-center">
             <Folder className="w-12 h-12 mx-auto text-zinc-300" strokeWidth={1} />
-            <p className="mt-4 text-zinc-500">No projects yet. Add your first project to get started.</p>
+            <p className="mt-4 text-zinc-500">
+              {filterStatus === 'all' 
+                ? 'No projects yet. Add your first project to get started.'
+                : `No ${filterStatus} projects found.`}
+            </p>
           </CardContent>
         </Card>
       )}

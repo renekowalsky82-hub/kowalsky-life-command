@@ -4,11 +4,11 @@ const DataContext = createContext(null);
 
 // Seed data
 const seedProjects = [
-  { id: '1', project_name: 'Sereniq', category: 'business', importance: 5, energy_required: 'high', status: 'active', next_step: 'Complete MVP features' },
-  { id: '2', project_name: 'PaceLab', category: 'business', importance: 4, energy_required: 'medium', status: 'active', next_step: 'User testing phase' },
-  { id: '3', project_name: 'Terrace renovation', category: 'home', importance: 3, energy_required: 'high', status: 'paused', next_step: 'Get contractor quotes' },
-  { id: '4', project_name: 'Roon / Cloud system', category: 'home', importance: 3, energy_required: 'medium', status: 'active', next_step: 'Setup NAS integration' },
-  { id: '5', project_name: 'Strength training', category: 'health', importance: 4, energy_required: 'medium', status: 'active', next_step: 'Increase weight by 5%' },
+  { id: '1', project_name: 'Sereniq', category: 'business', importance: 5, energy_required: 'high', status: 'active', next_step: 'Complete MVP features', progress_status: 'on track', last_updated: new Date().toISOString() },
+  { id: '2', project_name: 'PaceLab', category: 'business', importance: 4, energy_required: 'medium', status: 'active', next_step: 'User testing phase', progress_status: 'on track', last_updated: new Date().toISOString() },
+  { id: '3', project_name: 'Terrace renovation', category: 'home', importance: 3, energy_required: 'high', status: 'paused', next_step: 'Get contractor quotes', progress_status: 'blocked', last_updated: new Date().toISOString() },
+  { id: '4', project_name: 'Roon / Cloud system', category: 'home', importance: 3, energy_required: 'medium', status: 'active', next_step: 'Setup NAS integration', progress_status: 'slow', last_updated: new Date().toISOString() },
+  { id: '5', project_name: 'Strength training', category: 'health', importance: 4, energy_required: 'medium', status: 'active', next_step: 'Increase weight by 5%', progress_status: 'on track', last_updated: new Date().toISOString() },
 ];
 
 const seedLifeAreas = [
@@ -97,13 +97,22 @@ export function DataProvider({ children }) {
 
   // Project CRUD
   const addProject = useCallback((project) => {
-    const newProject = { ...project, id: Date.now().toString() };
+    const newProject = { 
+      ...project, 
+      id: Date.now().toString(),
+      last_updated: new Date().toISOString(),
+      progress_status: project.progress_status || 'on track'
+    };
     setProjects(prev => [...prev, newProject]);
     return newProject;
   }, []);
 
   const updateProject = useCallback((id, updates) => {
-    setProjects(prev => prev.map(p => p.id === id ? { ...p, ...updates } : p));
+    setProjects(prev => prev.map(p => p.id === id ? { 
+      ...p, 
+      ...updates, 
+      last_updated: new Date().toISOString() 
+    } : p));
   }, []);
 
   const deleteProject = useCallback((id) => {
