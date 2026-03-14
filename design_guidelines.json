@@ -1,0 +1,180 @@
+{
+  "brand_identity": {
+    "name": "Life Command Center",
+    "persona": "The Architect's Desk",
+    "emotional_archetype": "Swiss Zen",
+    "tone": "Calm, Professional, Focused, Organized, spacious",
+    "description": "A personal command center that feels like a clean, well-lit room. No clutter, just clarity."
+  },
+  "typography": {
+    "headings": {
+      "font_family": "DM Sans, sans-serif",
+      "usage": "Use for all section headers, dashboard titles, and widget headings.",
+      "weights": {
+        "normal": 500,
+        "bold": 700
+      },
+      "sizes": {
+        "h1": "text-4xl tracking-tight font-medium",
+        "h2": "text-2xl tracking-tight font-medium",
+        "h3": "text-lg tracking-tight font-medium"
+      }
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "usage": "Use for all standard text, lists, and form inputs.",
+      "weights": {
+        "normal": 400,
+        "medium": 500
+      }
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "Use for dates, IDs, and status tags.",
+      "size": "text-xs"
+    },
+    "installation_instructions": "Add '@fontsource/dm-sans' and '@fontsource/inter' and '@fontsource/jetbrains-mono' to package.json"
+  },
+  "colors": {
+    "palette": {
+      "background": "#FFFFFF",
+      "surface": "#FAFAFA",
+      "surface_hover": "#F4F4F5",
+      "border": "#E4E4E7",
+      "primary_text": "#18181B",
+      "secondary_text": "#71717A",
+      "tertiary_text": "#A1A1AA",
+      "primary_action": "#27272A",
+      "primary_action_hover": "#3F3F46"
+    },
+    "functional": {
+      "projects": {
+        "base": "#3B82F6",
+        "bg": "#EFF6FF",
+        "text": "#1E40AF"
+      },
+      "areas": {
+        "base": "#10B981",
+        "bg": "#ECFDF5",
+        "text": "#065F46"
+      },
+      "ideas": {
+        "base": "#F59E0B",
+        "bg": "#FFFBEB",
+        "text": "#92400E"
+      },
+      "priority_high": {
+        "base": "#EF4444",
+        "bg": "#FEF2F2",
+        "text": "#991B1B"
+      }
+    },
+    "rules": [
+      "NO Dark Mode. Force strict light mode.",
+      "Avoid large solid blocks of color. Use color only for tags, status indicators, and small accents.",
+      "Backgrounds should be strictly White (#FFFFFF) for the main area and very light grey (#FAFAFA) for the sidebar."
+    ]
+  },
+  "layout_system": {
+    "structure": {
+      "type": "Sidebar Layout",
+      "sidebar": {
+        "width": "w-64",
+        "bg": "bg-neutral-50/50",
+        "border": "border-r border-border"
+      },
+      "main": {
+        "bg": "bg-white",
+        "maxWidth": "max-w-7xl mx-auto",
+        "padding": "p-8 md:p-12"
+      }
+    },
+    "grid_strategy": {
+      "dashboard": {
+        "type": "Bento Grid Mode B (High Density)",
+        "classes": "grid grid-cols-1 md:grid-cols-3 gap-6",
+        "spans": {
+          "priorities": "col-span-1 md:col-span-2 row-span-1",
+          "review": "col-span-1 row-span-1",
+          "projects": "col-span-1 md:col-span-2 row-span-2",
+          "ideas": "col-span-1 row-span-2"
+        }
+      }
+    },
+    "spacing": {
+      "base": "Relaxed",
+      "containers": "p-6 or p-8",
+      "gap": "gap-6 or gap-8"
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "Flat & Clean",
+      "classes": "bg-white border border-border/60 rounded-xl p-6",
+      "shadow": "shadow-sm hover:shadow-md transition-shadow duration-200"
+    },
+    "buttons": {
+      "primary": "bg-zinc-900 text-white hover:bg-zinc-800 h-10 px-6 rounded-md font-medium text-sm transition-all active:scale-95",
+      "secondary": "bg-white border border-zinc-200 text-zinc-900 hover:bg-zinc-50 h-10 px-6 rounded-md font-medium text-sm transition-all active:scale-95",
+      "ghost": "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100/50 h-9 px-3 rounded-md transition-colors"
+    },
+    "inputs": {
+      "style": "Minimalist",
+      "classes": "h-10 border-zinc-200 focus:border-zinc-400 focus:ring-0 rounded-md bg-transparent"
+    },
+    "navigation": {
+      "item": "flex items-center gap-3 px-3 py-2 text-sm font-medium text-zinc-500 rounded-md hover:text-zinc-900 hover:bg-zinc-100 transition-all",
+      "active": "bg-zinc-100 text-zinc-900"
+    }
+  },
+  "visual_assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px (Thin/Elegant)",
+      "mapping": {
+        "dashboard": "LayoutGrid",
+        "projects": "Folder",
+        "areas": "Tent",
+        "ideas": "Lightbulb",
+        "review": "CalendarCheck",
+        "settings": "Settings",
+        "add": "Plus",
+        "trash": "Trash2",
+        "edit": "Pencil",
+        "check": "CheckCircle2",
+        "menu": "Menu"
+      }
+    },
+    "images": [
+      {
+        "category": "empty_state_general",
+        "url": "https://images.unsplash.com/photo-1770009971150-f50bc7d373a4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwd2hpdGUlMjBnZW9tZXRyaWMlMjBhYnN0cmFjdCUyMHNoYXBlc3xlbnwwfHx8fDE3NzM0OTMzMjR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract white geometric shapes for general empty states or welcome banners."
+      },
+      {
+        "category": "empty_state_ideas",
+        "url": "https://images.unsplash.com/photo-1770520212551-af2140a95a5d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwd2hpdGUlMjBnZW9tZXRyaWMlMjBhYnN0cmFjdCUyMHNoYXBlc3xlbnwwfHx8fDE3NzM0OTMzMjR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Subtle blue geometric pattern for ideas or creative sections."
+      }
+    ]
+  },
+  "universal_guidelines": [
+    "NO Dark Mode support. Remove 'darkMode' class logic if present.",
+    "Use 'lucide-react' for all icons.",
+    "Data Persistence: Use localStorage for all state management (Projects, Areas, Ideas).",
+    "Animations: Use 'framer-motion' for subtle page transitions and list entry animations. Use 'layout' prop for smooth reordering.",
+    "Forms: Use 'react-hook-form' with 'zod' validation.",
+    "Toasts: Use 'sonner' for success/error messages.",
+    "Do NOT use 'Inter' for headings. Use 'DM Sans'.",
+    "Ensure all interactive elements have 'data-testid' attributes.",
+    "Sidebar must be fixed on desktop, collapsible drawer on mobile."
+  ],
+  "implementation_steps": [
+    "1. Setup Fonts: Install and configure DM Sans and Inter.",
+    "2. Setup Tailwind: Update colors to match the Swiss Zen palette.",
+    "3. Create Layout: Build the SidebarLayout component.",
+    "4. Build Context: Create a global DataContext to handle localStorage sync.",
+    "5. Build Pages: Dashboard, Projects, Areas, Ideas, Review.",
+    "6. Polish: Add framer-motion animations and ensuring 100% responsive behavior."
+  ]
+}
