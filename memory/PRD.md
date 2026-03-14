@@ -1,0 +1,42 @@
+# Life Command Center - Product Requirements Document
+
+## Original Problem Statement
+Build a personal web application called "Life Command Center" - a simple personal command center for one user to manage life priorities, projects, life areas, ideas, and a weekly review. Frontend only, localStorage persistence, no backend needed.
+
+## Architecture
+- **Frontend**: React with Tailwind CSS, Shadcn UI components
+- **State Management**: React Context API (DataContext)
+- **Persistence**: Browser localStorage
+- **Styling**: Swiss Zen design system (DM Sans + Inter fonts)
+
+## User Personas
+- Single user personal productivity dashboard
+- Desktop-first, tablet-friendly
+
+## Core Requirements (Static)
+1. Dashboard with overview of priorities, projects, areas, ideas
+2. Projects CRUD with seeded data
+3. Life Areas CRUD with status tracking
+4. Ideas capture and organization
+5. Weekly Review form with priorities flowing to Dashboard
+6. Export/Import JSON backup functionality
+7. Sidebar navigation
+
+## What's Been Implemented (Jan 2026)
+- [x] Dashboard page with Top 3 Priorities, Active Projects, Life Areas Needing Attention, Recent Ideas
+- [x] Projects page with full CRUD (5 seed projects)
+- [x] Life Areas page with full CRUD (8 seed areas)
+- [x] Ideas page with full CRUD and category filter (3 seed ideas)
+- [x] Weekly Review page with date stamps, priorities flow to Dashboard
+- [x] Export/Import JSON functionality
+- [x] Sidebar navigation (responsive with mobile drawer)
+- [x] LocalStorage persistence for all data
+- [x] Swiss Zen design system implementation
+
+## P0/P1/P2 Features Remaining
+- P2: Keyboard shortcuts for quick actions
+- P2: Search across all data
+- P2: Archive completed projects/reviews
+
+## Next Tasks
+- User testing and feedback collection
