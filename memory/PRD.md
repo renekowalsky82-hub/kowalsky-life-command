@@ -33,6 +33,19 @@ Build a personal web application called "Life Command Center" - a simple persona
 - [x] LocalStorage persistence for all data
 - [x] Swiss Zen design system implementation
 
+### Refinements (Jan 2026)
+- [x] Dashboard: Highlighted Top 3 Priorities section (dark border)
+- [x] Dashboard: Projects sorted by importance (highest first)
+- [x] Dashboard: Life areas sorted by status (critical/needs attention first)
+- [x] Dashboard: Last Weekly Review section
+- [x] Projects: Added progress_status field (on track/slow/blocked)
+- [x] Projects: Added last_updated date field
+- [x] Projects: Card-based layout with visual progress indicators
+- [x] Weekly Review: Shows previous review for reference
+- [x] Weekly Review: Current priorities displayed prominently
+- [x] Weekly Review: Review history with expandable details
+- [x] UI: Improved spacing and visual hierarchy
+
 ## P0/P1/P2 Features Remaining
 - P2: Keyboard shortcuts for quick actions
 - P2: Search across all data
