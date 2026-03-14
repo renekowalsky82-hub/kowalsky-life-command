@@ -46,6 +46,14 @@ Build a personal web application called "Life Command Center" - a simple persona
 - [x] Weekly Review: Review history with expandable details
 - [x] UI: Improved spacing and visual hierarchy
 
+### UI Refinements v2 (Jan 2026)
+- [x] Dashboard: Clear hierarchy (Priorities → Life Areas → Projects → Ideas)
+- [x] Dashboard: Increased spacing between sections (space-y-12)
+- [x] Projects: Colored status badges (green=On Track, yellow=Slow, red=Blocked)
+- [x] Projects: Card borders colored by progress status
+- [x] New "Not Now" page: Store intentionally paused projects/ideas
+- [x] Not Now: Simple name + note fields with CRUD
+
 ## P0/P1/P2 Features Remaining
 - P2: Keyboard shortcuts for quick actions
 - P2: Search across all data
