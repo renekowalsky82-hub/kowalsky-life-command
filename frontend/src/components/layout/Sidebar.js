@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutGrid, Folder, Tent, Lightbulb, CalendarCheck, Download, Upload, Menu, X } from 'lucide-react';
+import { LayoutGrid, Folder, Tent, Lightbulb, CalendarCheck, Download, Upload, Menu, X, PauseCircle } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { Button } from '../ui/button';
 import { useState, useRef } from 'react';
@@ -11,6 +11,7 @@ const navItems = [
   { path: '/life-areas', label: 'Life Areas', icon: Tent },
   { path: '/ideas', label: 'Ideas', icon: Lightbulb },
   { path: '/weekly-review', label: 'Weekly Review', icon: CalendarCheck },
+  { path: '/not-now', label: 'Not Now', icon: PauseCircle },
 ];
 
 export function Sidebar() {

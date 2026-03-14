@@ -34,6 +34,7 @@ const STORAGE_KEYS = {
   ideas: 'lcc_ideas',
   weeklyReviews: 'lcc_weekly_reviews',
   currentPriorities: 'lcc_current_priorities',
+  notNow: 'lcc_not_now',
 };
 
 export function DataProvider({ children }) {
@@ -42,6 +43,7 @@ export function DataProvider({ children }) {
   const [ideas, setIdeas] = useState([]);
   const [weeklyReviews, setWeeklyReviews] = useState([]);
   const [currentPriorities, setCurrentPriorities] = useState([]);
+  const [notNowItems, setNotNowItems] = useState([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Load data from localStorage on mount
@@ -52,12 +54,14 @@ export function DataProvider({ children }) {
       const storedIdeas = localStorage.getItem(STORAGE_KEYS.ideas);
       const storedReviews = localStorage.getItem(STORAGE_KEYS.weeklyReviews);
       const storedPriorities = localStorage.getItem(STORAGE_KEYS.currentPriorities);
+      const storedNotNow = localStorage.getItem(STORAGE_KEYS.notNow);
 
       setProjects(storedProjects ? JSON.parse(storedProjects) : seedProjects);
       setLifeAreas(storedLifeAreas ? JSON.parse(storedLifeAreas) : seedLifeAreas);
       setIdeas(storedIdeas ? JSON.parse(storedIdeas) : seedIdeas);
       setWeeklyReviews(storedReviews ? JSON.parse(storedReviews) : []);
       setCurrentPriorities(storedPriorities ? JSON.parse(storedPriorities) : []);
+      setNotNowItems(storedNotNow ? JSON.parse(storedNotNow) : []);
       setIsLoaded(true);
     };
 
@@ -94,6 +98,12 @@ export function DataProvider({ children }) {
       localStorage.setItem(STORAGE_KEYS.currentPriorities, JSON.stringify(currentPriorities));
     }
   }, [currentPriorities, isLoaded]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(STORAGE_KEYS.notNow, JSON.stringify(notNowItems));
+    }
+  }, [notNowItems, isLoaded]);
 
   // Project CRUD
   const addProject = useCallback((project) => {
@@ -161,6 +171,21 @@ export function DataProvider({ children }) {
     return newReview;
   }, []);
 
+  // Not Now CRUD
+  const addNotNowItem = useCallback((item) => {
+    const newItem = { ...item, id: Date.now().toString(), created_at: new Date().toISOString() };
+    setNotNowItems(prev => [...prev, newItem]);
+    return newItem;
+  }, []);
+
+  const updateNotNowItem = useCallback((id, updates) => {
+    setNotNowItems(prev => prev.map(item => item.id === id ? { ...item, ...updates } : item));
+  }, []);
+
+  const deleteNotNowItem = useCallback((id) => {
+    setNotNowItems(prev => prev.filter(item => item.id !== id));
+  }, []);
+
   // Export/Import
   const exportData = useCallback(() => {
     const data = {
@@ -169,6 +194,7 @@ export function DataProvider({ children }) {
       ideas,
       weeklyReviews,
       currentPriorities,
+      notNowItems,
       exportedAt: new Date().toISOString()
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -178,7 +204,7 @@ export function DataProvider({ children }) {
     a.download = `life-command-center-backup-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
-  }, [projects, lifeAreas, ideas, weeklyReviews, currentPriorities]);
+  }, [projects, lifeAreas, ideas, weeklyReviews, currentPriorities, notNowItems]);
 
   const importData = useCallback((jsonData) => {
     try {
@@ -188,6 +214,7 @@ export function DataProvider({ children }) {
       if (data.ideas) setIdeas(data.ideas);
       if (data.weeklyReviews) setWeeklyReviews(data.weeklyReviews);
       if (data.currentPriorities) setCurrentPriorities(data.currentPriorities);
+      if (data.notNowItems) setNotNowItems(data.notNowItems);
       return true;
     } catch (e) {
       console.error('Import failed:', e);
@@ -202,6 +229,7 @@ export function DataProvider({ children }) {
     ideas,
     weeklyReviews,
     currentPriorities,
+    notNowItems,
     isLoaded,
     // Project actions
     addProject,
@@ -217,6 +245,10 @@ export function DataProvider({ children }) {
     deleteIdea,
     // Weekly Review actions
     addWeeklyReview,
+    // Not Now actions
+    addNotNowItem,
+    updateNotNowItem,
+    deleteNotNowItem,
     // Export/Import
     exportData,
     importData,

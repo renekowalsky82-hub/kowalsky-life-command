@@ -30,9 +30,9 @@ const statusColors = {
 };
 
 const progressConfig = {
-  'on track': { icon: TrendingUp, color: 'text-emerald-600', bg: 'bg-emerald-100', borderColor: 'border-emerald-300' },
-  'slow': { icon: Clock, color: 'text-amber-600', bg: 'bg-amber-100', borderColor: 'border-amber-300' },
-  'blocked': { icon: Pause, color: 'text-red-600', bg: 'bg-red-100', borderColor: 'border-red-300' },
+  'on track': { icon: TrendingUp, label: 'On Track', color: 'text-white', bg: 'bg-emerald-500', borderColor: 'border-emerald-400' },
+  'slow': { icon: Clock, label: 'Slow', color: 'text-white', bg: 'bg-amber-500', borderColor: 'border-amber-400' },
+  'blocked': { icon: Pause, label: 'Blocked', color: 'text-white', bg: 'bg-red-500', borderColor: 'border-red-400' },
 };
 
 function ImportanceIndicator({ importance }) {
@@ -299,12 +299,12 @@ export default function Projects() {
                           </div>
                           <div>
                             <h3 className="font-semibold text-zinc-900 text-lg">{project.project_name}</h3>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded border ${categoryColors[project.category]}`}>
+                            <div className="flex items-center gap-2 mt-1.5">
+                              <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded ${categoryColors[project.category]}`}>
                                 {project.category}
                               </span>
-                              <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded border ${statusColors[project.status]}`}>
-                                {project.status}
+                              <span className={`inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded ${progress.bg} ${progress.color}`}>
+                                {progress.label}
                               </span>
                             </div>
                           </div>

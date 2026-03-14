@@ -10,6 +10,7 @@ import Projects from "./pages/Projects";
 import LifeAreas from "./pages/LifeAreas";
 import Ideas from "./pages/Ideas";
 import WeeklyReview from "./pages/WeeklyReview";
+import NotNow from "./pages/NotNow";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
             <Route path="/life-areas" element={<LifeAreas />} />
             <Route path="/ideas" element={<Ideas />} />
             <Route path="/weekly-review" element={<WeeklyReview />} />
+            <Route path="/not-now" element={<NotNow />} />
           </Routes>
         </Layout>
         <Toaster position="bottom-right" />
