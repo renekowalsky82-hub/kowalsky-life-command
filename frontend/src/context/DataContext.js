@@ -4,22 +4,22 @@ const DataContext = createContext(null);
 
 // Seed data
 const seedProjects = [
-  { id: '1', project_name: 'Sereniq', category: 'business', importance: 5, energy_required: 'high', status: 'active', next_step: 'Complete MVP features', progress_status: 'on track', last_updated: new Date().toISOString() },
-  { id: '2', project_name: 'PaceLab', category: 'business', importance: 4, energy_required: 'medium', status: 'active', next_step: 'User testing phase', progress_status: 'on track', last_updated: new Date().toISOString() },
-  { id: '3', project_name: 'Terrace renovation', category: 'home', importance: 3, energy_required: 'high', status: 'paused', next_step: 'Get contractor quotes', progress_status: 'blocked', last_updated: new Date().toISOString() },
-  { id: '4', project_name: 'Roon / Cloud system', category: 'home', importance: 3, energy_required: 'medium', status: 'active', next_step: 'Setup NAS integration', progress_status: 'slow', last_updated: new Date().toISOString() },
-  { id: '5', project_name: 'Strength training', category: 'health', importance: 4, energy_required: 'medium', status: 'active', next_step: 'Increase weight by 5%', progress_status: 'on track', last_updated: new Date().toISOString() },
+  { id: '1', project_name: 'Sereniq', category: 'business', importance: 5, energy_required: 'high', status: 'active', next_step: 'Complete MVP features', progress_status: 'on track', focus_level: 'high focus', last_updated: new Date().toISOString() },
+  { id: '2', project_name: 'PaceLab', category: 'business', importance: 4, energy_required: 'medium', status: 'active', next_step: 'User testing phase', progress_status: 'on track', focus_level: 'maintain', last_updated: new Date().toISOString() },
+  { id: '3', project_name: 'Terrace renovation', category: 'home', importance: 3, energy_required: 'high', status: 'paused', next_step: 'Get contractor quotes', progress_status: 'blocked', focus_level: 'not now', last_updated: new Date().toISOString() },
+  { id: '4', project_name: 'Roon / Cloud system', category: 'home', importance: 3, energy_required: 'medium', status: 'active', next_step: 'Setup NAS integration', progress_status: 'slow', focus_level: 'low focus', last_updated: new Date().toISOString() },
+  { id: '5', project_name: 'Strength training', category: 'health', importance: 4, energy_required: 'medium', status: 'active', next_step: 'Increase weight by 5%', progress_status: 'on track', focus_level: 'high focus', last_updated: new Date().toISOString() },
 ];
 
 const seedLifeAreas = [
-  { id: '1', name: 'Family', status: 'good', short_note: 'Regular quality time scheduled' },
-  { id: '2', name: 'Partnership', status: 'good', short_note: 'Communication is strong' },
-  { id: '3', name: 'Finances', status: 'needs attention', short_note: 'Review Q1 budget' },
-  { id: '4', name: 'Health', status: 'good', short_note: 'Consistent routine maintained' },
-  { id: '5', name: 'Nervous System / Recovery', status: 'needs attention', short_note: 'Need more sleep' },
-  { id: '6', name: 'Sport', status: 'good', short_note: '3x weekly training' },
-  { id: '7', name: 'Home', status: 'needs attention', short_note: 'Terrace project pending' },
-  { id: '8', name: 'Personal Development', status: 'good', short_note: 'Reading consistently' },
+  { id: '1', name: 'Family', status: 'good', short_note: 'Regular quality time scheduled', focus_level: 'high focus' },
+  { id: '2', name: 'Partnership', status: 'good', short_note: 'Communication is strong', focus_level: 'maintain' },
+  { id: '3', name: 'Finances', status: 'needs attention', short_note: 'Review Q1 budget', focus_level: 'high focus' },
+  { id: '4', name: 'Health', status: 'good', short_note: 'Consistent routine maintained', focus_level: 'maintain' },
+  { id: '5', name: 'Nervous System / Recovery', status: 'needs attention', short_note: 'Need more sleep', focus_level: 'high focus' },
+  { id: '6', name: 'Sport', status: 'good', short_note: '3x weekly training', focus_level: 'maintain' },
+  { id: '7', name: 'Home', status: 'needs attention', short_note: 'Terrace project pending', focus_level: 'low focus' },
+  { id: '8', name: 'Personal Development', status: 'good', short_note: 'Reading consistently', focus_level: 'low focus' },
 ];
 
 const seedIdeas = [

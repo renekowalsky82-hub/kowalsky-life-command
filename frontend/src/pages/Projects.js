@@ -15,18 +15,20 @@ const categories = ['business', 'personal', 'home', 'health'];
 const energyLevels = ['low', 'medium', 'high'];
 const statuses = ['active', 'paused', 'completed'];
 const progressStatuses = ['on track', 'slow', 'blocked'];
+const focusLevels = ['high focus', 'maintain', 'low focus', 'not now'];
 
 const categoryColors = {
-  business: 'bg-blue-50 text-blue-700 border-blue-200',
-  personal: 'bg-purple-50 text-purple-700 border-purple-200',
-  home: 'bg-orange-50 text-orange-700 border-orange-200',
-  health: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  business: 'bg-blue-50 text-blue-700',
+  personal: 'bg-purple-50 text-purple-700',
+  home: 'bg-orange-50 text-orange-700',
+  health: 'bg-emerald-50 text-emerald-700',
 };
 
-const statusColors = {
-  active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  paused: 'bg-amber-50 text-amber-700 border-amber-200',
-  completed: 'bg-zinc-100 text-zinc-600 border-zinc-200',
+const focusConfig = {
+  'high focus': { label: 'High Focus', bg: 'bg-zinc-900', text: 'text-white', border: 'border-zinc-900' },
+  'maintain': { label: 'Maintain', bg: 'bg-blue-100', text: 'text-blue-800', border: 'border-blue-300' },
+  'low focus': { label: 'Low Focus', bg: 'bg-zinc-100', text: 'text-zinc-500', border: 'border-zinc-200' },
+  'not now': { label: 'Not Now', bg: 'bg-zinc-50', text: 'text-zinc-400', border: 'border-zinc-200 border-dashed' },
 };
 
 const progressConfig = {
@@ -58,6 +60,7 @@ function ProjectForm({ project, onSave, onCancel }) {
     energy_required: 'medium',
     status: 'active',
     progress_status: 'on track',
+    focus_level: 'maintain',
     next_step: '',
   });
 
@@ -152,6 +155,20 @@ function ProjectForm({ project, onSave, onCancel }) {
           <SelectContent>
             {progressStatuses.map((ps) => (
               <SelectItem key={ps} value={ps}>{ps}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div>
+        <Label htmlFor="focus_level">Focus Level</Label>
+        <Select value={formData.focus_level || 'maintain'} onValueChange={(v) => setFormData({ ...formData, focus_level: v })}>
+          <SelectTrigger data-testid="project-focus-select">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {focusLevels.map((fl) => (
+              <SelectItem key={fl} value={fl}>{focusConfig[fl].label}</SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -265,7 +282,10 @@ export default function Projects() {
         <div className="grid gap-5 md:grid-cols-2">
           {filteredProjects.map((project) => {
             const progress = progressConfig[project.progress_status] || progressConfig['on track'];
+            const focus = focusConfig[project.focus_level] || focusConfig['maintain'];
             const ProgressIcon = progress.icon;
+            const isHighFocus = project.focus_level === 'high focus';
+            const isNotNow = project.focus_level === 'not now';
 
             return (
               <motion.div
@@ -274,6 +294,7 @@ export default function Projects() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
+                className={isNotNow ? 'opacity-60' : ''}
               >
                 {editingProject?.id === project.id ? (
                   <Card className="border border-zinc-300">
@@ -287,9 +308,13 @@ export default function Projects() {
                   </Card>
                 ) : (
                   <Card 
-                    className={`border-2 shadow-sm hover:shadow-md transition-all ${progress.borderColor}`}
+                    className={`border-2 shadow-sm hover:shadow-md transition-all ${isHighFocus ? 'border-zinc-900' : isNotNow ? 'border-dashed border-zinc-200' : focus.border}`}
                     data-testid={`project-card-${project.id}`}
                   >
+                    {/* Focus Level Indicator */}
+                    <div className={`px-5 py-2 border-b ${isHighFocus ? 'bg-zinc-900' : focus.bg} ${focus.border}`}>
+                      <span className={`text-xs font-semibold ${focus.text}`}>{focus.label}</span>
+                    </div>
                     <CardContent className="p-5">
                       {/* Header */}
                       <div className="flex items-start justify-between mb-4">
