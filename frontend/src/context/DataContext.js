@@ -1,0 +1,229 @@
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+
+const DataContext = createContext(null);
+
+// Seed data
+const seedProjects = [
+  { id: '1', project_name: 'Sereniq', category: 'business', importance: 5, energy_required: 'high', status: 'active', next_step: 'Complete MVP features' },
+  { id: '2', project_name: 'PaceLab', category: 'business', importance: 4, energy_required: 'medium', status: 'active', next_step: 'User testing phase' },
+  { id: '3', project_name: 'Terrace renovation', category: 'home', importance: 3, energy_required: 'high', status: 'paused', next_step: 'Get contractor quotes' },
+  { id: '4', project_name: 'Roon / Cloud system', category: 'home', importance: 3, energy_required: 'medium', status: 'active', next_step: 'Setup NAS integration' },
+  { id: '5', project_name: 'Strength training', category: 'health', importance: 4, energy_required: 'medium', status: 'active', next_step: 'Increase weight by 5%' },
+];
+
+const seedLifeAreas = [
+  { id: '1', name: 'Family', status: 'good', short_note: 'Regular quality time scheduled' },
+  { id: '2', name: 'Partnership', status: 'good', short_note: 'Communication is strong' },
+  { id: '3', name: 'Finances', status: 'needs attention', short_note: 'Review Q1 budget' },
+  { id: '4', name: 'Health', status: 'good', short_note: 'Consistent routine maintained' },
+  { id: '5', name: 'Nervous System / Recovery', status: 'needs attention', short_note: 'Need more sleep' },
+  { id: '6', name: 'Sport', status: 'good', short_note: '3x weekly training' },
+  { id: '7', name: 'Home', status: 'needs attention', short_note: 'Terrace project pending' },
+  { id: '8', name: 'Personal Development', status: 'good', short_note: 'Reading consistently' },
+];
+
+const seedIdeas = [
+  { id: '1', idea: 'Mobile app for Sereniq', category: 'business', note: 'Consider React Native' },
+  { id: '2', idea: 'Weekend family hiking trip', category: 'personal', note: 'Check weather for next month' },
+  { id: '3', idea: 'Smart home automation', category: 'home', note: 'Research Home Assistant' },
+];
+
+const STORAGE_KEYS = {
+  projects: 'lcc_projects',
+  lifeAreas: 'lcc_life_areas',
+  ideas: 'lcc_ideas',
+  weeklyReviews: 'lcc_weekly_reviews',
+  currentPriorities: 'lcc_current_priorities',
+};
+
+export function DataProvider({ children }) {
+  const [projects, setProjects] = useState([]);
+  const [lifeAreas, setLifeAreas] = useState([]);
+  const [ideas, setIdeas] = useState([]);
+  const [weeklyReviews, setWeeklyReviews] = useState([]);
+  const [currentPriorities, setCurrentPriorities] = useState([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load data from localStorage on mount
+  useEffect(() => {
+    const loadData = () => {
+      const storedProjects = localStorage.getItem(STORAGE_KEYS.projects);
+      const storedLifeAreas = localStorage.getItem(STORAGE_KEYS.lifeAreas);
+      const storedIdeas = localStorage.getItem(STORAGE_KEYS.ideas);
+      const storedReviews = localStorage.getItem(STORAGE_KEYS.weeklyReviews);
+      const storedPriorities = localStorage.getItem(STORAGE_KEYS.currentPriorities);
+
+      setProjects(storedProjects ? JSON.parse(storedProjects) : seedProjects);
+      setLifeAreas(storedLifeAreas ? JSON.parse(storedLifeAreas) : seedLifeAreas);
+      setIdeas(storedIdeas ? JSON.parse(storedIdeas) : seedIdeas);
+      setWeeklyReviews(storedReviews ? JSON.parse(storedReviews) : []);
+      setCurrentPriorities(storedPriorities ? JSON.parse(storedPriorities) : []);
+      setIsLoaded(true);
+    };
+
+    loadData();
+  }, []);
+
+  // Save to localStorage whenever data changes
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+    }
+  }, [projects, isLoaded]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(STORAGE_KEYS.lifeAreas, JSON.stringify(lifeAreas));
+    }
+  }, [lifeAreas, isLoaded]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(STORAGE_KEYS.ideas, JSON.stringify(ideas));
+    }
+  }, [ideas, isLoaded]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(STORAGE_KEYS.weeklyReviews, JSON.stringify(weeklyReviews));
+    }
+  }, [weeklyReviews, isLoaded]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(STORAGE_KEYS.currentPriorities, JSON.stringify(currentPriorities));
+    }
+  }, [currentPriorities, isLoaded]);
+
+  // Project CRUD
+  const addProject = useCallback((project) => {
+    const newProject = { ...project, id: Date.now().toString() };
+    setProjects(prev => [...prev, newProject]);
+    return newProject;
+  }, []);
+
+  const updateProject = useCallback((id, updates) => {
+    setProjects(prev => prev.map(p => p.id === id ? { ...p, ...updates } : p));
+  }, []);
+
+  const deleteProject = useCallback((id) => {
+    setProjects(prev => prev.filter(p => p.id !== id));
+  }, []);
+
+  // Life Area CRUD
+  const addLifeArea = useCallback((area) => {
+    const newArea = { ...area, id: Date.now().toString() };
+    setLifeAreas(prev => [...prev, newArea]);
+    return newArea;
+  }, []);
+
+  const updateLifeArea = useCallback((id, updates) => {
+    setLifeAreas(prev => prev.map(a => a.id === id ? { ...a, ...updates } : a));
+  }, []);
+
+  const deleteLifeArea = useCallback((id) => {
+    setLifeAreas(prev => prev.filter(a => a.id !== id));
+  }, []);
+
+  // Ideas CRUD
+  const addIdea = useCallback((idea) => {
+    const newIdea = { ...idea, id: Date.now().toString() };
+    setIdeas(prev => [...prev, newIdea]);
+    return newIdea;
+  }, []);
+
+  const updateIdea = useCallback((id, updates) => {
+    setIdeas(prev => prev.map(i => i.id === id ? { ...i, ...updates } : i));
+  }, []);
+
+  const deleteIdea = useCallback((id) => {
+    setIdeas(prev => prev.filter(i => i.id !== id));
+  }, []);
+
+  // Weekly Review
+  const addWeeklyReview = useCallback((review) => {
+    const newReview = { 
+      ...review, 
+      id: Date.now().toString(),
+      date: new Date().toISOString()
+    };
+    setWeeklyReviews(prev => [newReview, ...prev]);
+    setCurrentPriorities(review.priorities || []);
+    return newReview;
+  }, []);
+
+  // Export/Import
+  const exportData = useCallback(() => {
+    const data = {
+      projects,
+      lifeAreas,
+      ideas,
+      weeklyReviews,
+      currentPriorities,
+      exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `life-command-center-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [projects, lifeAreas, ideas, weeklyReviews, currentPriorities]);
+
+  const importData = useCallback((jsonData) => {
+    try {
+      const data = JSON.parse(jsonData);
+      if (data.projects) setProjects(data.projects);
+      if (data.lifeAreas) setLifeAreas(data.lifeAreas);
+      if (data.ideas) setIdeas(data.ideas);
+      if (data.weeklyReviews) setWeeklyReviews(data.weeklyReviews);
+      if (data.currentPriorities) setCurrentPriorities(data.currentPriorities);
+      return true;
+    } catch (e) {
+      console.error('Import failed:', e);
+      return false;
+    }
+  }, []);
+
+  const value = {
+    // Data
+    projects,
+    lifeAreas,
+    ideas,
+    weeklyReviews,
+    currentPriorities,
+    isLoaded,
+    // Project actions
+    addProject,
+    updateProject,
+    deleteProject,
+    // Life Area actions
+    addLifeArea,
+    updateLifeArea,
+    deleteLifeArea,
+    // Ideas actions
+    addIdea,
+    updateIdea,
+    deleteIdea,
+    // Weekly Review actions
+    addWeeklyReview,
+    // Export/Import
+    exportData,
+    importData,
+  };
+
+  return (
+    <DataContext.Provider value={value}>
+      {children}
+    </DataContext.Provider>
+  );
+}
+
+export function useData() {
+  const context = useContext(DataContext);
+  if (!context) {
+    throw new Error('useData must be used within a DataProvider');
+  }
+  return context;
+}
